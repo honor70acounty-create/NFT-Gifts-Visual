@@ -18,7 +18,10 @@
         "appearance",
         "fun"
       ],
-      "file": "nft_gifts_visual.plugin"
+      "file": "nft_gifts_visual.plugin",
+      "sha256": "a4967e69c6a2c298923d5fbdbb364a2e52866d4ab4765be8e11521dc15286569",
+      "size": 4955,
+      "updated_at": "2026-12-09T00:00:00Z"
     }
   ]
 }

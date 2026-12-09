@@ -1,2 +1,9 @@
 # NFT-Gifts-Visual
-NFT Gifts Visual Plugin for AyuGram Android
+
+Локальный демонстрационный плагин для AyuGram/exteraGram.
+
+Подарки, баланс и профиль являются только макетами: реальные подарки Telegram не создаются и не отправляются, а баланс Telegram Stars не меняется.
+
+В корне репозитория находятся `extera-plugins.json` и `nft_gifts_visual.plugin`.
+
+Совместимость и формат каталога необходимо проверить на конкретной сборке AyuGram.

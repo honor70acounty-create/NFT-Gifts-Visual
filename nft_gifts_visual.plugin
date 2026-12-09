@@ -1,0 +1,109 @@
+from typing import Any, Dict
+
+from base_plugin import BasePlugin, MenuItemData, MenuItemType
+from client_utils import get_last_fragment
+from ui.alert import AlertDialogBuilder
+
+__id__ = "nft_gifts_visual"
+__name__ = "NFT Gifts Visual"
+__description__ = "Локальная визуальная витрина подарков, профиля и баланса."
+__author__ = "honor70acounty-create"
+__version__ = "1.0.0"
+__icon__ = "exteraPlugins/1"
+__app_version__ = ">=12.5.1"
+__sdk_version__ = ">=1.4.4.3"
+__category__ = ["appearance", "fun"]
+
+
+class NFTGiftsVisualPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.add_menu_item(
+            MenuItemData(
+                menu_type=MenuItemType.MAIN_MENU,
+                text="NFT Gifts • Visual",
+                subtext="Локальная витрина",
+                on_click=self.open_showcase,
+                icon="msg_gift",
+                priority=5,
+            )
+        )
+        self.add_menu_item(
+            MenuItemData(
+                menu_type=MenuItemType.PROFILE_ACTION_MENU,
+                text="NFT Gifts • Visual",
+                subtext="Открыть визуальную витрину",
+                on_click=self.open_showcase,
+                icon="msg_gift",
+                priority=5,
+            )
+        )
+        self.log("NFT Gifts Visual loaded")
+
+    def open_showcase(self, context: Dict[str, Any]):
+        fragment = context.get("fragment") if context else None
+        if fragment is None:
+            fragment = get_last_fragment()
+        if fragment is None:
+            self.log("Cannot open showcase: no active fragment")
+            return
+
+        activity = fragment.getParentActivity()
+        if activity is None:
+            self.log("Cannot open showcase: no parent activity")
+            return
+
+        options = [
+            "👑 Мой визуальный профиль",
+            "⭐ Карточка баланса (макет)",
+            "🎁 Коллекция подарков",
+            "✨ Стили оформления",
+        ]
+
+        def choose(dialog, which):
+            dialog.dismiss()
+            if which == 0:
+                self.show_page(activity, "👑 МОЙ NFT-ПРОФИЛЬ",
+                    "💎   👑   🦋\nYOUR VISUAL PROFILE\n\n"
+                    "Тема: Black / Violet\n"
+                    "Декор: Crystal • Crown • Butterfly\n\n"
+                    "Это локальный предпросмотр. Он не меняет публичный профиль Telegram.")
+            elif which == 1:
+                self.show_page(activity, "⭐ VISUAL BALANCE",
+                    "╔════════════════════╗\n"
+                    "        ⭐ 12 850 ⭐\n"
+                    "        DEMO BALANCE\n"
+                    "╚════════════════════╝\n\n"
+                    "Число вымышленное: это не реальные Telegram Stars и не деньги.")
+            elif which == 2:
+                self.show_page(activity, "🎁 МОЯ КОЛЛЕКЦИЯ",
+                    "💎 Crystal Heart — макет\n"
+                    "👑 Golden Crown — макет\n"
+                    "🦋 Holo Butterfly — макет\n"
+                    "🚀 Cosmic Rocket — макет\n"
+                    "🌹 Neon Rose — макет\n\n"
+                    "Это только локальные карточки. Они не отправляются другим людям.")
+            else:
+                self.show_page(activity, "✨ СТИЛИ ОФОРМЛЕНИЯ",
+                    "🟣 Violet Neon\n"
+                    "👑 Black Gold\n"
+                    "💠 Holographic\n"
+                    "🌌 Galaxy\n\n"
+                    "В этой версии это варианты-превью; системная тема Telegram не меняется.")
+
+        builder = AlertDialogBuilder(activity)
+        builder.set_title("💎 NFT GIFTS • VISUAL")
+        builder.set_message(
+            "Локальная витрина подарков, профиля и декоративного баланса.\n\n"
+            "Все элементы демонстрационные: они не создают настоящие подарки, "
+            "не отправляют их собеседникам и не меняют баланс Telegram."
+        )
+        builder.set_items(options, choose)
+        builder.set_negative_button("Закрыть", lambda b, w: b.dismiss())
+        builder.show()
+
+    def show_page(self, activity, title, message):
+        dialog = AlertDialogBuilder(activity)
+        dialog.set_title(title)
+        dialog.set_message(message)
+        dialog.set_positive_button("Назад", lambda b, w: b.dismiss())
+        dialog.show()
